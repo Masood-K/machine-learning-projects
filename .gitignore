@@ -1,0 +1,9 @@
+data/
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.pytest_cache/
+*.pth
+*.pt
+.env
+wandb/
