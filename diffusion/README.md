@@ -54,6 +54,18 @@ The second grid visualizes draws from the latent prior through the decoder. It i
 
 The original log recorded **only the last minibatch** at each epoch: 0.0350, 0.0397, 0.0426, 0.0442, and 0.0422. This is not a mean training-loss curve or a validation metric. The current notebook logs mean training MSE over the epoch.
 
+## New small-scale MNIST run: held-out latent examples
+
+This was a separate **three-epoch CPU training experiment on real MNIST**, not the earlier notebook run or a synthetic smoke test. Both models used the same seeded random subset of 12,000 MNIST training images (seed 42), batch size 128, and Adam at 0.001. Figures use only the official test split. [Reproduction script](latent_mnist_demo.py) requires Python, PyTorch, NumPy, Pillow and curl; it emits both PNGs as base64 and the training losses as JSON.
+
+![Autoencoder interpolation from held-out digit 2 to digit 7](assets/mnist-ae-held-out-interpolation.png)
+
+The outer panels show the two test inputs. The inner panels decode positions along a line between their 32-dimensional latent vectors.
+
+![PCA of VAE latent means for 2,000 official test images](assets/mnist-vae-held-out-latents.png)
+
+PCA projects the 64-dimensional latent means of the first 2,000 test examples. Colors show the ground-truth labels, which were not used for training. Visible overlap is expected; this is a qualitative visualization, not a classification benchmark.
+
 ## Run
 
 From the repository root:
