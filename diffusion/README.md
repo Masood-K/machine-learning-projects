@@ -22,6 +22,18 @@ These were recovered from notebook outputs and are not from the corrected notebo
 
 Normal runs are set to five epochs with a batch size of 128. No full runs of the corrected notebooks, quality benchmarks, or GPU validation are reported here.
 
+### Recorded training losses
+
+| Epoch | Autoencoder: mean training minibatch MSE | VAE: training loss per image (BCE + KL) |
+| --- | ---: | ---: |
+| 1 | 0.0433 | 179.1817 |
+| 2 | 0.0180 | 133.0138 |
+| 3 | 0.0142 | 121.4994 |
+| 4 | 0.0126 | 116.1241 |
+| 5 | 0.0117 | 113.2185 |
+
+These losses were logged during the original MNIST runs. Their definitions and scales differ; they are not validation losses or a cross-model ranking.
+
 ### Autoencoder: reconstruction and latent structure
 
 ![Saved MNIST originals and autoencoder reconstructions from a training batch](assets/mnist-ae-reconstruction.jpg)
